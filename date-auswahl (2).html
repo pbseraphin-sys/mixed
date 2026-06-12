@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ich hab da mal was vorbereitet</title>
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --terracotta: #e2725b;
+    --sage: #9caf88;
+    --gold: #d4a843;
+    --text: #4a3f35;
+    --shadow: rgba(74, 63, 53, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(160deg, var(--cream) 0%, #f7ead9 50%, #f3e3cf 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 60px;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    text-align: center;
+    margin: 24px 0 32px;
+    animation: fadeInDown 0.8s ease-out;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    color: var(--terracotta);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    color: var(--text);
+    opacity: 0.75;
+    font-style: italic;
+  }
+
+  /* ---------- Card container ---------- */
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 8px 24px var(--shadow);
+    border: 1px solid rgba(212, 168, 67, 0.15);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.5s ease, max-height 0.5s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.7s ease-out forwards;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.25s; }
+  .card:nth-child(3) { animation-delay: 0.4s; }
+
+  .card:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 14px 32px var(--shadow);
+  }
+
+  .card.fade-out {
+    opacity: 0;
+    transform: scale(0.92);
+    pointer-events: none;
+    max-height: 0;
+    padding: 0 24px;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .card-emoji {
+    font-size: 2.2rem;
+    display: inline-block;
+    margin-bottom: 8px;
+    animation: wiggle 4s ease-in-out infinite;
+  }
+
+  .card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .card-desc {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #6b5e52;
+    margin-bottom: 18px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .choose-btn {
+    width: 100%;
+    padding: 14px 0;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--terracotta), var(--gold));
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    box-shadow: 0 4px 14px rgba(226, 114, 91, 0.35);
+  }
+
+  .choose-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 6px 18px rgba(226, 114, 91, 0.45);
+  }
+
+  .choose-btn:active {
+    transform: translateY(0px) scale(0.98);
+  }
+
+  /* ---------- Result view ---------- */
+  .result {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    display: none;
+  }
+
+  .result.show {
+    display: block;
+    animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .result-card {
+    background: linear-gradient(160deg, #ffffff 0%, #fdf6ec 100%);
+    border-radius: 26px;
+    padding: 36px 28px;
+    box-shadow: 0 16px 40px var(--shadow);
+    border: 1px solid rgba(156, 175, 136, 0.25);
+  }
+
+  .result-emoji {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    animation: bounceIn 0.8s ease-out 0.2s both;
+  }
+
+  .result-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--sage);
+    margin-bottom: 6px;
+  }
+
+  .result-card-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--terracotta);
+    margin: 14px 0 10px;
+  }
+
+  .result-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #6b5e52;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin-bottom: 18px;
+  }
+
+  .result-footer {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text);
+    opacity: 0.85;
+    border-top: 1px dashed rgba(212, 168, 67, 0.4);
+    padding-top: 16px;
+    margin-top: 6px;
+  }
+
+  /* ---------- Confetti ---------- */
+  .confetti {
+    position: fixed;
+    top: -10px;
+    width: 10px;
+    height: 14px;
+    opacity: 0.9;
+    border-radius: 2px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 999;
+  }
+
+  /* ---------- Seiten-Doodles ---------- */
+  .side-doodle {
+    position: fixed;
+    width: 90px;
+    opacity: 0.9;
+    z-index: 1;
+    animation: floaty 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .side-doodle.left {
+    left: 10px;
+    top: 18%;
+    transform: rotate(-8deg);
+  }
+
+  .side-doodle.right {
+    right: 10px;
+    top: 55%;
+    transform: rotate(8deg);
+    animation-delay: 1.5s;
+    animation-name: floatyRight;
+  }
+
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-12px) rotate(-4deg); }
+  }
+
+  @keyframes floatyRight {
+    0%, 100% { transform: translateY(0) rotate(8deg); }
+    50% { transform: translateY(-12px) rotate(4deg); }
+  }
+
+  @media (max-width: 700px) {
+    .side-doodle { display: none; }
+  }
+
+  /* ---------- Animations ---------- */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-6deg); }
+    75% { transform: rotate(6deg); }
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(540deg); opacity: 0.3; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Verspielte Deko-Doodles (links & rechts) -->
+  <svg class="side-doodle left" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="42" fill="#f7c59f"/>
+    <circle cx="35" cy="42" r="6" fill="#4a3f35"/>
+    <circle cx="65" cy="42" r="6" fill="#4a3f35"/>
+    <path d="M30 65 Q50 85 70 65" stroke="#4a3f35" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M15 25 Q25 5 45 12" stroke="#e2725b" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M85 25 Q75 5 55 12" stroke="#e2725b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <svg class="side-doodle right" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect x="20" y="30" width="60" height="45" rx="8" fill="#9caf88"/>
+    <rect x="30" y="15" width="40" height="20" rx="6" fill="#d4a843"/>
+    <circle cx="38" cy="52" r="5" fill="#fdf6ec"/>
+    <circle cx="62" cy="52" r="5" fill="#fdf6ec"/>
+    <path d="M38 65 Q50 75 62 65" stroke="#fdf6ec" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="50" y="92" font-size="14" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">🍹</text>
+  </svg>
+
+  <header>
+    <h1>Ich hab da mal was vorbereitet 🌇</h1>
+  </header>
+
+  <!-- Auswahl-Karten -->
+  <div class="cards" id="cardContainer">
+
+    <div class="card" data-id="1">
+      <div class="card-emoji">🎨</div>
+      <div class="card-title">Kunst &amp; Kulinarik</div>
+      <div class="card-desc">
+        Treffen um 14:00 Uhr am Hamburger Bahnhof, ick freu mich schon. Tag der offenen Tür mit spannender Kunst und 'nem entspannten Schlendern.
+        Danach geht's weiter nach Prenzlauer Berg, Drinks und 'n schickes Dinner – wird bestimmt schön.
+      </div>
+      <button class="choose-btn" onclick="chooseOption(this)">Das klingt gut</button>
+    </div>
+
+    <div class="card" data-id="2">
+      <div class="card-emoji">⛳🍺</div>
+      <div class="card-title">Minigolf &amp; Cerveza</div>
+      <div class="card-desc">
+        Treffen um 15:00 Uhr beim Minigolf Hasenheide, nich meckern, det wird lustig. Eine lockere Runde Minigolf mit Cerveza in der Hand.
+        Anschließend Drinks und Futtern in Neukölln.
+      </div>
+      <button class="choose-btn" onclick="chooseOption(this)">Das klingt gut</button>
+    </div>
+
+    <div class="card" data-id="3">
+      <div class="card-emoji">🍸✨</div>
+      <div class="card-title">Kreuzberg Freestyle</div>
+      <div class="card-desc">
+        Treffen um 17:00 Uhr in Kreuzberg, da is immer wat los. Erst 'n entspannter Aperó, danach kieken wa spontan, wohin uns der Abend so trägt.
+      </div>
+      <button class="choose-btn" onclick="chooseOption(this)">Das klingt gut</button>
+    </div>
+
+  </div>
+
+  <!-- Ergebnis-Ansicht -->
+  <div class="result" id="resultView">
+    <div class="result-card">
+      <div class="result-emoji" id="resultEmoji"></div>
+      <div class="result-title">Ausgezeichnete Wahl 😌</div>
+      <div class="result-card-title" id="resultTitle"></div>
+      <div class="result-desc" id="resultDesc"></div>
+      <div class="result-footer">Ich freue mich auf unser kleines Abenteuer. 💛</div>
+    </div>
+  </div>
+
+<script>
+  // Inhalte der drei Optionen für die Ergebnisanzeige
+  const options = {
+    1: {
+      emoji: "🎨",
+      title: "Kunst & Kulinarik",
+      desc: "Treffen um 14:00 Uhr am Hamburger Bahnhof, ick freu mich schon. Tag der offenen Tür mit spannender Kunst und 'nem entspannten Schlendern. Danach geht's weiter nach Prenzlauer Berg, Drinks und 'n schickes Dinner – wird bestimmt schön."
+    },
+    2: {
+      emoji: "⛳🍺",
+      title: "Minigolf & Cerveza",
+      desc: "Treffen um 15:00 Uhr beim Minigolf Hasenheide, nich meckern, det wird lustig. Eine lockere Runde Minigolf mit Cerveza in der Hand. Anschließend Drinks und Futtern in Neukölln."
+    },
+    3: {
+      emoji: "🍸✨",
+      title: "Kreuzberg Freestyle",
+      desc: "Treffen um 17:00 Uhr in Kreuzberg, da is immer wat los. Erst 'n entspannter Aperó, danach kieken wa spontan, wohin uns der Abend so trägt."
+    }
+  };
+
+  // Wird beim Klick auf "Das klingt gut" ausgeführt
+  function chooseOption(btn) {
+    const card = btn.closest('.card');
+    const id = card.dataset.id;
+    const allCards = document.querySelectorAll('.card');
+
+    // Alle Karten ausblenden (mit sanftem Übergang)
+    allCards.forEach(c => {
+      c.classList.add('fade-out');
+    });
+
+    // Ergebnis befüllen
+    const opt = options[id];
+    document.getElementById('resultEmoji').textContent = opt.emoji;
+    document.getElementById('resultTitle').textContent = opt.title;
+    document.getElementById('resultDesc').textContent = opt.desc;
+
+    // Ergebnis nach kurzer Verzögerung anzeigen
+    setTimeout(() => {
+      document.getElementById('resultView').classList.add('show');
+      launchConfetti();
+    }, 450);
+  }
+
+  // Kleine Konfetti-Animation
+  function launchConfetti() {
+    const colors = ['#e2725b', '#9caf88', '#d4a843', '#fdf6ec', '#f7c59f'];
+    const count = 60;
+
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('div');
+      piece.classList.add('confetti');
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (6 + Math.random() * 6) + 'px';
+      piece.style.height = (10 + Math.random() * 8) + 'px';
+      piece.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+      piece.style.animationDelay = (Math.random() * 0.5) + 's';
+      document.body.appendChild(piece);
+
+      // Nach Animation entfernen
+      setTimeout(() => piece.remove(), 5000);
+    }
+  }
+</script>
+
+</body>
+</html>
